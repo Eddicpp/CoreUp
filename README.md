@@ -16,6 +16,8 @@ CoreUP lavora su questa abitudine. Non è un dispositivo medico e non promette d
 
 ## Il sito
 
+**[Apri il sito CoreUP](https://eddicpp.github.io/CoreUp/)**
+
 Il codice del sito è nella cartella [`sito`](sito). Per vederlo sul tuo computer serve un piccolo server locale:
 
 ```sh
