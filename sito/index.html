@@ -19,6 +19,7 @@
   <nav id="menu" aria-label="Sezioni">
     <a href="#inizio" data-sec="film" data-en="The shirt">La maglia</a>
     <a href="#prova" data-sec="prova" data-en="Try it">Prova</a>
+    <a href="#integrated" data-sec="integrated">Integrated</a>
     <a href="#external" data-sec="external">External</a>
     <a href="#versioni" data-sec="versioni" data-en="Compare">Confronto</a>
     <a href="#kit" data-sec="kit" data-en="Prices">Prezzi</a>
@@ -83,7 +84,7 @@
     <article class="cap" data-ch="davanti">
       <h2 data-x="Stacchi la struttura e lavi solo la maglia" data-x-en="Unclip the structure and wash only the shirt" data-en="From the front, it is a shirt">Davanti è una maglia</h2>
       <p data-x="La struttura si toglie in un pezzo e si pulisce con un panno. La maglia base va in lavatrice a 30 °C." data-x-en="The structure comes off in one piece and you wipe it with a cloth. The base shirt goes in the washing machine at 30 °C." data-en="No springs and no copper on the front. You wear it under a shirt or a sweater.">Davanti niente molle e niente rame. Si porta sotto una camicia o un maglione.</p>
-      <p class="acts"><a class="btn" href="#prova" data-en="Try the posture">Prova la postura</a><a class="lnk" href="#external" data-x="Guarda i dettagli" data-x-en="See the details" data-en="See External">Guarda External</a></p>
+      <p class="acts"><a class="btn" href="#prova" data-en="Try the posture">Prova la postura</a><a class="lnk" id="dett" href="#integrated" data-en="See the details">Guarda i dettagli</a></p>
     </article>
     <div id="modello" role="group"><button type="button" data-mod="int">Integrated</button><button type="button" data-mod="ext">External</button></div>
     <div id="dock"><button type="button" data-go="prev" aria-label="Indietro / Back">‹</button><span id="where"></span><button type="button" data-go="next" aria-label="Avanti / Next">›</button></div>
@@ -111,16 +112,30 @@
   </div>
 </section>
 
+<section id="integrated" class="band">
+  <div class="ext">
+    <div class="extpic">
+      <div class="foto"><img src="./img/int-hd.webp" loading="lazy" alt="Versione Integrated vista da dietro: croce, molle, elastici rossi e Pod fanno parte della maglia." data-en-alt="Integrated version from behind: cross, springs, red elastics and Pod are part of the shirt."><span class="spots"></span></div>
+      <div class="stacco" aria-hidden="true"><img src="./img/pod6.webp" alt=""><span><img src="./img/pod5.webp" alt=""><img src="./img/pod0.webp" alt=""></span></div>
+    </div>
+    <div>
+      <h2 data-en="Integrated: everything is inside the shirt">Integrated: tutto sta dentro la maglia</h2>
+      <p class="lead" data-en="It is a single layer with nothing to put together. Springs, sensors and wires are already in the shirt, and you only take off the Pod.">È un solo strato, senza niente da montare. Molle, sensori e fili sono già nella maglia, e togli solo il Pod.</p>
+      <div class="points"></div>
+      <a class="btn" href="#kit" data-kit="start" data-en="Choose Integrated, from €349">Scegli Integrated, da 349 €</a>
+    </div>
+  </div>
+</section>
 <section id="external" class="band">
   <div class="ext">
     <div class="extpic">
-      <div id="foto"><img src="./img/ext-hd.webp" loading="lazy" alt="Versione External vista da dietro: la struttura con molle, agganci colorati e Pod sta sopra la maglia." data-en-alt="External version from behind: the structure with springs, coloured anchors and Pod sits on top of the shirt."><span id="spots"></span></div>
+      <div class="foto"><img src="./img/ext-hd.webp" loading="lazy" alt="Versione External vista da dietro: la struttura con molle, agganci colorati e Pod sta sopra la maglia." data-en-alt="External version from behind: the structure with springs, coloured anchors and Pod sits on top of the shirt."><span class="spots"></span></div>
       <canvas id="gl3" aria-hidden="true"></canvas>
     </div>
     <div>
       <h2 data-en="External: everything sits on top of the shirt">External: tutto sta sopra la maglia</h2>
       <p class="lead" data-en="Underneath there is an ordinary technical shirt. Springs, sensors and Pod are on a light structure that you clip on and take off.">Sotto c’è una normale maglia tecnica. Molle, sensori e Pod stanno su una struttura leggera che agganci e togli.</p>
-      <div id="points"></div>
+      <div class="points"></div>
       <a class="btn" href="#kit" data-kit="extstart" data-en="Choose External, from €439">Scegli External, da 439 €</a>
     </div>
   </div>

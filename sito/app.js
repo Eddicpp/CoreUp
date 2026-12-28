@@ -43,7 +43,7 @@ const CH=[
  {id:'pod',it:'Il Pod',en:'The Pod',hold:620,at:.37,st:t=>{const A=vista(5,MEZZO,44),a=area[5],B={...presso(5,POD,.165,40,14),px:(a.x0+a.x1)/2,py:mob?(a.y0+a.y1)/2:.5},e=sm(.0,.13,t);return{...verso(A,B,e),solo:sm(.13,.165,t),pod:sm(.165,.20,t),boom:sm(.21,.33,t),lato:sm(.41,.47,t),cap:sm(.19,.24,t)*(1-sm(.40,.44,t))}}},
  {id:'davanti',it:'Davanti',en:'The front',xit:'Si stacca',xen:'It comes off',hold:40,at:.4,st:t=>mod==='ext'?{...inq(6,[-.03,.36,-.06],.95,.86,36,14),sola:1,lift:.13*sm(0,.36,t)+.0001,sens:0}:({...inq(6,[0,.3,0],.95,.75,150,10),front:1})}];
 const MOVE=70;let END=0;for(const c of CH){c.y=END;END+=c.hold+MOVE}END-=MOVE;
-const SEC=[['prova','Prova','Try it'],['external','External','External'],['versioni','Confronto','Compare'],['kit','Prezzi','Prices'],['domande','Domande','Questions']];
+const SEC=[['prova','Prova','Try it'],['integrated','Integrated','Integrated'],['external','External','External'],['versioni','Confronto','Compare'],['kit','Prezzi','Prices'],['domande','Domande','Questions']];
 function at(q){
   let i=CH.length-1;while(i&&q<CH[i].y)i--;
   const c=CH[i],t=clamp((q-c.y)/c.hold),S={...BASE,...c.st(t)},n=CH[i+1];
@@ -102,7 +102,7 @@ function setLang(l){
   for(const e of $$('[data-en-alt]')){e.dataset.itAlt??=e.alt;e.alt=l==='it'?e.dataset.itAlt:e.dataset.enAlt}
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
   $$('[data-mod]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mod===mod));$('#modello').setAttribute('aria-label',L('Modello mostrato','Model shown'));poster.src=mod==='ext'?'./img/ext.webp':'./img/back.webp';
-  $('#menu').setAttribute('aria-label',L('Sezioni','Sections'));$('#rail').setAttribute('aria-label',L('Tappe','Stops'));
+  $('#dett').href=mod==='ext'?'#external':'#integrated';$('#menu').setAttribute('aria-label',L('Sezioni','Sections'));$('#rail').setAttribute('aria-label',L('Tappe','Stops'));
   try{localStorage.setItem('coreup-lang',l)}catch{}
   $$('.stops').forEach(o=>o.innerHTML=CH.map(c=>`<li><a href="#${c.id}">${nome(c)}</a></li>`).join(''));
   $('.secs').innerHTML=SEC.map(s=>`<li><a href="#${s[0]}">${L(s[1],s[2])}</a></li>`).join('');
@@ -216,25 +216,31 @@ function simStep(dt){
   $('.gauge').classList.toggle('tira',ph==='pull')
 }
 
-/* ---------- External da vicino ---------- */
-const PT=[
- [[52.8,45.9],'18 agganci colorati','18 coloured anchors','Nove per lato. Una calamita guida, un dente blocca, e il colore dice dove va ciascuno. Un lato tira solo se i suoi nove agganci sono chiusi.','Nine per side. A magnet guides, a tooth locks, and the colour shows where each one goes. A side pulls only when all nine of its anchors are closed.'],
- [[44,14.5],'Sensore sul collo','Sensor on the neck','Confronta il suo angolo con quello del Pod sul fianco: così capisce quanto sei piegato.','It compares its angle with that of the Pod on your hip, and so works out how far you are bent.'],
- [[52.3,32.5],'Molle in vista','Springs in view','Le stesse otto linee di Integrated e lo stesso tiro, in un canale sottile sopra il tessuto.','The same eight lines as Integrated and the same pull, in a slim channel on top of the fabric.'],
- [[69,77.5],'Un solo cavo al Pod','One cable to the Pod','Dall’aggancio in vita parte un unico cavo. Nella maglia non ci sono fili.','A single cable leaves the waist anchor. There are no wires in the shirt.'],
- [null,'Si stacca in un pezzo','It comes off in one piece','In lavatrice va solo la maglia. La struttura si pulisce con un panno.','Only the shirt goes in the washing machine. You wipe the structure with a cloth.']];
-let pt=-1,lift=0,ext3=null;const foto=$('#foto');
-function points(){
-  $('#points').innerHTML=PT.map((p,i)=>`<div><button type="button" aria-expanded="${i===pt}" data-pt="${i}"><i>${i+1}</i>${L(p[1],p[2])}</button><p>${L(p[3],p[4])}</p></div>`).join('');
-  $('#spots').innerHTML=PT.map((p,i)=>p[0]?`<button type="button" data-pt="${i}" style="left:${p[0][0]}%;top:${p[0][1]}%" aria-label="${L(p[1],p[2])}">${i+1}</button>`:'').join('');showPt();
+/* ---------- le due versioni da vicino: stessi comandi, punti diversi ---------- */
+const PT={integrated:[
+ [[41.7,30.7],'La croce sente la curva','The cross feels the curve','Due fasce di filo conduttivo, lavorate insieme alla maglia. Quando la schiena si curva il loro segnale cambia, e il Pod lo legge.','Two bands of conductive yarn, knitted together with the shirt. When your back curves their signal changes, and the Pod reads it.'],
+ [[51.8,36.7],'Molle nella maglia','Springs in the shirt','32 molle sottili in otto linee, chiuse in canali morbidi. Quando si scaldano si accorciano e ti tirano su, una coppia di linee alla volta.','32 thin springs in eight lines, closed in soft channels. When they warm up they shorten and pull you up, one pair of lines at a time.'],
+ [[52.7,56.7],'Elastici rossi','Red elastics','Quando le molle si raffreddano, gli elastici le riportano alla lunghezza di partenza e la maglia torna morbida.','When the springs cool down, the elastics stretch them back to their starting length and the shirt goes soft again.'],
+ [[66.9,79.4],'Pod sul fianco','Pod on the hip','Si aggancia con i magneti, legge la croce e dà corrente alle molle.','It clips on with magnets, reads the cross and powers the springs.'],
+ [null,'Togli il Pod e la lavi','Take off the Pod and wash it','Chiudi l’aggancio con il suo coperchio e metti la maglia in lavatrice: al rovescio, nel sacchetto, a 30 °C e ciclo delicato.','Close the dock with its lid and put the shirt in the washing machine: inside out, in the mesh bag, at 30 °C on a gentle cycle.']],
+external:[
+ [[52.3,50.3],'18 agganci colorati','18 coloured anchors','Nove per lato. Una calamita guida, un dente blocca, e il colore dice dove va ciascuno. Un lato tira solo se i suoi nove agganci sono chiusi.','Nine per side. A magnet guides, a tooth locks, and the colour shows where each one goes. A side pulls only when all nine of its anchors are closed.'],
+ [[43,16.3],'Sensore sul collo','Sensor on the neck','Confronta il suo angolo con quello del Pod sul fianco: così capisce quanto sei piegato.','It compares its angle with that of the Pod on your hip, and so works out how far you are bent.'],
+ [[51.8,38],'Molle in vista','Springs in view','Le stesse otto linee di Integrated e lo stesso tiro, in un canale sottile sopra il tessuto.','The same eight lines as Integrated and the same pull, in a slim channel on top of the fabric.'],
+ [[66.9,79.4],'Un solo cavo al Pod','One cable to the Pod','Dall’aggancio in vita parte un unico cavo. Nella maglia non ci sono fili.','A single cable leaves the waist anchor. There are no wires in the shirt.'],
+ [null,'Si stacca in un pezzo','It comes off in one piece','In lavatrice va solo la maglia. La struttura si pulisce con un panno.','Only the shirt goes in the washing machine. You wipe the structure with a cloth.']]};
+const pt={integrated:-1,external:-1};let lift=0,ext3=null;
+function points(){for(const id in PT){const s=$('#'+id);
+  s.querySelector('.points').innerHTML=PT[id].map((p,i)=>`<div><button type="button" aria-expanded="false" data-pt="${i}"><i>${i+1}</i>${L(p[1],p[2])}</button><p>${L(p[3],p[4])}</p></div>`).join('');
+  s.querySelector('.spots').innerHTML=PT[id].map((p,i)=>p[0]?`<button type="button" data-pt="${i}" style="left:${p[0][0]}%;top:${p[0][1]}%" aria-label="${L(p[1],p[2])}">${i+1}</button>`:'').join('');showPt(id)}}
+function showPt(id){
+  const s=$('#'+id),n=pt[id],p=PT[id][n]?.[0],z=2.1,foto=s.querySelector('.foto'),box=foto.parentNode;
+  s.querySelectorAll('.points button').forEach((b,i)=>b.setAttribute('aria-expanded',i===n));s.querySelectorAll('.spots button').forEach((b,i)=>b.classList.toggle('on',i===n));
+  foto.style.transform=p?`translate(${50-p[0]*z}%,${50-p[1]*z}%) scale(${z})`:'';foto.style.setProperty('--z',p?1/z:1);box.classList.toggle('zoom',!!p);box.classList.toggle('off',n===4&&(id==='integrated'||!!ext3));
 }
-function showPt(){
-  $$('#points button').forEach((b,i)=>b.setAttribute('aria-expanded',i===pt));$$('#spots button').forEach((b,i)=>b.classList.toggle('on',i===pt));
-  const p=PT[pt]?.[0],z=2.1;foto.style.transform=p?`translate(${50-p[0]*z}%,${50-p[1]*z}%) scale(${z})`:'';foto.style.setProperty('--z',p?1/z:1);foto.parentNode.classList.toggle('zoom',!!p);foto.parentNode.classList.toggle('off',pt===4&&!!ext3);
-}
-$('#external').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){const i=+b.dataset.pt;pt=pt===i?-1:i;showPt()}else if(e.target.closest('.extpic')){pt=-1;showPt()}});
+for(const id in PT)$('#'+id).addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b){const i=+b.dataset.pt;pt[id]=pt[id]===i?-1:i;showPt(id)}else if(e.target.closest('.extpic')){pt[id]=-1;showPt(id)}});
 function extStep(dt){
-  const on=pt===4;lift+=clamp((on?1:0)-lift,-dt*1.1,dt*1.1);if(calm.matches)lift=on?1:0;
+  const on=pt.external===4;lift+=clamp((on?1:0)-lift,-dt*1.1,dt*1.1);if(calm.matches)lift=on?1:0;
   if(ext3&&(on||lift>0)){const c=$('#gl3'),e=sm(0,1,lift);ext3({...riempi(c,[mix(-.02,-.04,e),.335,-.07*e],mix(.80,.92,e),mix(.74,.88,e),mix(20,36,e),mix(8,14,e)),ext:1,sola:1,lift:e*.13+.0001})}
 }
 
@@ -321,7 +327,7 @@ function loop(time){
   const on=scrollY<filmTop()+unit()+vh,d=goal-pos;if(Math.abs(d)>.02){pos=calm.matches||flight?goal:pos+d*(1-Math.exp(-dt*11));dirty=true}
   if(on&&!coperto&&(dirty||(pos<CH[0].hold+MOVE*.34&&!calm.matches))){dirty=false;frame(time)}
   const end=scrollY>filmTop()+unit()+vh-70;document.body.classList.toggle('solid',end);$('#bar').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))})`;place();
-  if(seen($('.simpic'))||seen($('.simctl')))simStep(dt);if(seen($('.extpic')))extStep(dt);
+  if(seen($('.simpic'))||seen($('.simctl')))simStep(dt);if(seen($('#external .extpic')))extStep(dt);
   requestAnimationFrame(loop);
 }
 let saved='it';try{saved=localStorage.getItem('coreup-lang')||'it'}catch{}

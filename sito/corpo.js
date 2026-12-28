@@ -74,12 +74,12 @@ void main(){
   const vec3 SP=vec3(${SH});const vec3 X=vec3(.2321,-.9282,.3372)*1.;
   vec3 q=vec3(abs(Q.x),Q.yz)-SP;float al=dot(q,normalize(vec3(.064,-.256,.093)));vec3 ax=normalize(vec3(.064,-.256,.093)),e1=normalize(cross(ax,vec3(0,0,1))),e2=cross(ax,e1);
   float g=abs(Q.x)-.150-(.52-Q.y)*.22;bool man=g>0.;
-  vec2 u=man?vec2(atan(dot(q,e2),dot(q,e1))/6.2832*58.,-al/.0056):vec2(atan(Q.x,-Q.z)/6.2832*158.,Q.y/.0056);
+  vec2 u=man?vec2(atan(dot(q,e2),dot(q,e1))/6.2832*88.,-al/.0036):vec2(atan(Q.x,-Q.z)/6.2832*244.,Q.y/.0036);
   float col=Q.y-(.638-.2*(Q.z+.03)),orlo=man?.134-al:Q.y-.036,cu=.158-al;
   bool co=col>-.011||orlo<0.;
   float e=.06,h0,hu,hv;if(co){h0=costa(u);hu=costa(u+vec2(e,0))-h0;hv=costa(u+vec2(0,e))-h0;}else{h0=filo(u);hu=filo(u+vec2(e,0))-h0;hv=filo(u+vec2(0,e))-h0;}
   vec2 dx=dFdx(u),dy=dFdy(u);if(max(length(dx),length(dy))>4.){dx=dy=vec2(0);}
-  float am=smoothstep(.36,.12,fp/.0060);hu/=e;hv/=e;
+  float am=smoothstep(.36,.12,fp/.0039);hu/=e;hv/=e;
   float cuci=min(min(abs(g)*.98,Q.y<.36?1.:abs(g)),min(abs(col+.011),man?abs(orlo):abs(orlo)));if(Q.y<.36&&!man)cuci=min(abs(orlo),abs(col+.011));
   /* cucitura sul fianco, dall'ascella all'orlo */
   if(!man&&Q.y<.39)cuci=min(cuci,abs(Q.z-.012)+(abs(Q.x)<.1?1.:0.));
@@ -90,7 +90,7 @@ void main(){
   float cr=0.,bo=0.;if(Q.z<0.&&!man&&ext<.5){float w=max(fp,.0004);float d=min(max(abs(Q.x)-.0175,max(.150-Q.y,Q.y-.622)),max(abs(Q.y-.462)-.0175,abs(Q.x)-.152));cr=smoothstep(w,-w,d);bo=cr;}
   if(cr>0.){vec3 pa=vec3(.80,.795,.77),tin=bad<.5?mix(VER,pa,bad*2.):mix(pa,AMB,bad*2.-1.);A=mix(A,vec3(.80,.795,.77),cr);sheen=mix(sheen,.1,cr);A=mix(A,tin*1.02,bo*sens);E+=tin*bo*sens*.10;}
   A*=mix(1.,(co?.62:.40)+(co?.45:.78)*h0,am);{float tw=smoothstep(.0007,.00015,fp),x=fract(u.x)-.5;A*=1.+tw*.16*sin((u.y*3.+abs(x)*9.)*6.283);}
-  float amp=.0017*am;n=rilievo(n,(hu*dx.x+hv*dx.y)*amp,(hu*dy.x+hv*dy.y)*amp);A*=1.-.62*solco;
+  float amp=.0010*am;n=rilievo(n,(hu*dx.x+hv*dx.y)*amp,(hu*dy.x+hv*dy.y)*amp);A*=1.-.62*solco;
   if(Q.z>0.){vec2 f=vec2(Q.x-.085,Q.y-.395)/.040;if(abs(f.x)<.6&&f.y>-.1&&f.y<1.1){vec2 g=marchio(f);float k=max(fp,.0002)*.7/.040,c1=smoothstep(k,-k,g.x),c2=smoothstep(k,-k,g.y),c=max(c1,c2);
    vec3 fi=mix(LOGC,LOGB,step(g.y,g.x))*(.88+.12*sin((Q.y+Q.x*.5)*5200.)*smoothstep(.0004,.0001,fp));A=mix(A,fi,c);sheen*=1.-c;}}
  }else if(M>9){
