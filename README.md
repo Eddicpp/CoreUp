@@ -14,9 +14,20 @@ Stare seduti a lungo è il rischio più segnalato nei luoghi di lavoro europei: 
 
 CoreUP lavora su questa abitudine. Non è un dispositivo medico e non promette di curare il dolore.
 
+## Il sito
+
+Il codice del sito è nella cartella [`sito`](sito). Per vederlo sul tuo computer serve un piccolo server locale:
+
+```sh
+cd sito
+python3 -m http.server 8000
+```
+
+Poi apri <http://localhost:8000>. Aprendo direttamente `index.html` alcune parti in 3D non funzionano.
+
 ## A che punto siamo
 
-Il progetto è in fase di sviluppo. I dettagli tecnici non sono descritti in questa pagina.
+Il progetto è in fase di sviluppo.
 
 ---
 
