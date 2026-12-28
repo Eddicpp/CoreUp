@@ -148,18 +148,26 @@
 <section id="kit" class="band">
   <h2 data-en="Choose your kit">Scegli il tuo kit</h2>
   <form id="form">
-    <div>
-      <fieldset class="kits"><legend data-en="Kit">Kit</legend>
+    <fieldset class="kits"><legend data-en="Kit">Kit</legend>
+      <div class="modello" data-kitmod="int">
+        <h3>Integrated</h3><p data-en="Springs and sensors are inside the shirt.">Molle e sensori sono dentro la maglia.</p>
+        <div class="gira"><img src="./img/back.webp" alt="CoreUP Integrated visto da dietro" data-en-alt="CoreUP Integrated seen from behind"><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" hidden></canvas><span class="come" data-en="Drag to turn" hidden>Trascina per girare</span></div>
         <label><input type="radio" name="kit" id="k-start" value="start"><span><b>Integrated Start</b><em data-en="Pod and 1 shirt">Pod e 1 maglia</em><strong>349 €</strong></span></label>
         <label><input type="radio" name="kit" id="k-duo" value="duo" checked><span><b>Integrated Duo</b><em data-en="Pod and 2 shirts, one to wear while the other dries">Pod e 2 maglie, una addosso mentre l’altra asciuga</em><strong>499 €</strong></span></label>
-        <label><input type="radio" name="kit" id="k-extstart" value="extstart"><span><b>External Start</b><em data-en="Pod, structure and 1 base shirt. A spare shirt costs €59">Pod, struttura e 1 maglia base. Una maglia di scorta costa 59 €</em><strong>439 €</strong></span></label>
+      </div>
+      <div class="modello" data-kitmod="ext">
+        <h3>External</h3><p data-en="The structure is worn over a base shirt and comes off for washing.">La struttura si veste sopra una maglia base e si toglie per il lavaggio.</p>
+        <div class="gira"><img src="./img/ext.webp" alt="CoreUP External visto da dietro" data-en-alt="CoreUP External seen from behind"><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" hidden></canvas><span class="come" data-en="Drag to turn" hidden>Trascina per girare</span></div>
+        <label><input type="radio" name="kit" id="k-extstart" value="extstart"><span><b>External Start</b><em data-en="Pod, structure and 1 base shirt. A spare shirt costs €59">Pod, struttura e 1 maglia base. Una maglia di scorta costa 59 €</em><strong>439 €</strong></span></label>
         <label><input type="radio" name="kit" id="k-external" value="external"><span><b data-en="External complete">External completo</b><em data-en="Pod, structure and 3 base shirts to rotate between washes">Pod, struttura e 3 maglie base da alternare tra un lavaggio e l’altro</em><strong>549 €</strong></span></label>
-      </fieldset>
+      </div>
+    </fieldset>
+    <div>
       <fieldset class="seg"><legend data-en="Size">Taglia</legend><div id="sizes"></div></fieldset>
       <label class="care"><input type="checkbox" id="care"><span><b data-en="Add Care">Aggiungi Care</b> <em id="careTxt"></em></span></label>
     </div>
     <aside>
-      <img id="sumPic" src="./img/front.webp" alt="">
+      <img id="sumPic" src="./img/back.webp" alt="">
       <p id="sum" aria-live="polite"></p>
       <button class="btn" id="reserve" data-en="Try the reservation">Prova la prenotazione</button>
       <p id="done" role="status"></p>
@@ -187,6 +195,7 @@
 </footer>
 <script src="./persona.js"></script>
 <script src="./corpo.js"></script>
+<script src="./manichino.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

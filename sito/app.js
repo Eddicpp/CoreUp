@@ -54,15 +54,15 @@ function at(q){
 const persona=S=>({tt:tempo,slouch:S.slouch,giro:S.giro,alto:S.alto,c:[S.x,S.y,S.z],k:S.k,px:S.px,py:S.py,sens:S.sens,bad:S.bad,lv:[S.l0,S.l1,S.l2,S.l3],rosso:S.rosso,eco:S.eco,solo:S.solo,ext:mod==='ext',sola:S.sola>.02?1:0,lift:S.lift});
 
 /* ---------- Pod scomposto: si esplora passando sui pezzi, dall'elenco o scorrendo ---------- */
-const PART=[[25,33,387],[46,233,347],[48,351,342],[62,470,319],[47,532,343],[31,647,376],[25,799,385]],HOME=[560,470,488,500,544,690,799];
+const PART=[[60.6,18,318.9],[71.1,152,297.8],[71.1,274,297.8],[78.1,392,297.4],[70.2,512,299.6],[60.6,630,318.9],[5.4,760,429.3]],HOME=[560.0,592.6,596.2,583.1,575.3,589.7,601.4];
 const INFO=[
  ['pod0','Guscio','Shell','Il coperchio in policarbonato, con una luce di stato e un tasto sigillato.','The polycarbonate cover, with a status light and a sealed button.','Protegge da sudore e cadute. Con il tasto premuto 5 secondi il Pod impara la tua postura dritta.','It protects against sweat and drops. Hold the button for 5 seconds and the Pod learns your upright posture.'],
- ['pod1','Scheda logica','Logic board','Il cervello: processore con Bluetooth, memoria, sensore di movimento e presa USB-C.','The brain: processor with Bluetooth, memory, motion sensor and USB-C port.','Legge i sensori della croce, conta i 60 secondi e decide quando tirare, anche senza telefono.','It reads the sensors in the cross, counts the 60 seconds and decides when to pull, even without a phone.'],
+ ['pod1','Scheda logica','Logic board','Il cervello: processore con Bluetooth, memoria, sensore di movimento e presa USB‑C.','The brain: processor with Bluetooth, memory, motion sensor and USB‑C port.','Legge i sensori della croce, conta i 60 secondi e decide quando tirare, anche senza telefono.','It reads the sensors in the cross, counts the 60 seconds and decides when to pull, even without a phone.'],
  ['pod2','Scheda di potenza','Power board','Otto canali di corrente, uno per ogni linea di molle.','Eight current channels, one for each line of springs.','Scalda le molle una coppia di linee alla volta. Ogni canale misura la corrente e ha il suo fusibile elettronico.','It warms the springs one pair of lines at a time. Each channel measures its current and has its own electronic fuse.'],
- ['pod3','Batteria','Battery','Una batteria al litio da circa 1.500 mAh, ricaricabile via USB-C.','A lithium battery of about 1,500 mAh, charged over USB-C.','Dà energia alle molle per 2 a 4 giorni di lavoro. Si ricarica del tutto in circa un’ora e mezza.','It powers the springs for 2 to 4 working days. A full charge takes about an hour and a half.'],
+ ['pod3','Batteria','Battery','Una batteria al litio da circa 1.500 mAh, ricaricabile via USB‑C.','A lithium battery of about 1,500 mAh, charged over USB‑C.','Dà energia alle molle per 2 a 4 giorni di lavoro. Si ricarica del tutto in circa un’ora e mezza.','It powers the springs for 2 to 4 working days. A full charge takes about an hour and a half.'],
  ['pod4','Sportello','Battery door','La piastra che chiude il vano batteria, fissata con viti normali.','The plate that closes the battery bay, held by ordinary screws.','Si apre con un comune cacciavite, così cambi la batteria e non tutto il Pod.','It opens with an ordinary screwdriver, so you replace the battery and not the whole Pod.'],
- ['card5','Base con i contatti','Base with contacts','Il fondo del Pod, con magneti e circa 25 contatti dorati a molla.','The bottom of the Pod, with magnets and about 25 gold-plated spring contacts.','Porta la corrente alle molle e riceve il segnale dei sensori, su contatti separati.','It sends current to the springs and receives the sensor signal, on separate contacts.'],
- ['card6','Aggancio sulla maglia','Dock on the shirt','La sede cucita sul fianco destro, con piazzole dorate, magneti e una guida sagomata.','The seat sewn on the right hip, with gold-plated pads, magnets and a shaped guide.','Tiene fermo il Pod e gli dice quale maglia indossi. Prima del lavaggio si chiude con il coperchio.','It holds the Pod and tells it which shirt you wear. Before washing you close it with the lid.']];
+ ['pod5','Base con i contatti','Base with contacts','Il fondo del Pod, con magneti e circa 25 contatti dorati a molla.','The bottom of the Pod, with magnets and about 25 gold-plated spring contacts.','Porta la corrente alle molle e riceve il segnale dei sensori, su contatti separati.','It sends current to the springs and receives the sensor signal, on separate contacts.'],
+ ['pod6','Aggancio sulla maglia','Dock on the shirt','La sede cucita sul fianco destro, con piazzole dorate, magneti e una guida sagomata.','The seat sewn on the right hip, with gold-plated pads, magnets and a shaped guide.','Tiene fermo il Pod e gli dice quale maglia indossi. Prima del lavaggio si chiude con il coperchio.','It holds the Pod and tells it which shirt you wear. Before washing you close it with the lid.']];
 const podEl=$('#pod'),card=$('#card'),stage=$('#stage');podEl.innerHTML=PART.map((p,i)=>`<img src="./img/pod${i}.webp" alt="">`).join('');
 const podImg=[...podEl.children],zoom=PART.map(()=>0),box=PART.map(()=>[0,0,1]),alpha=[];
 /* la sede cucita e solo di Integrated */
@@ -248,8 +248,28 @@ function shop(){
   const k=val('kit'),ext=k.startsWith('ext'),nome=L(KIT[k][0],KIT[k][2]||KIT[k][0]),fee=ext?12.9:19.9,f=fee.toLocaleString(lang,{minimumFractionDigits:2}),care=$('#care').checked;
   $('#careTxt').textContent=L(`${f} € al mese, fino a 2 maglie nuove all’anno`,`€${f} a month, up to 2 new shirts a year`);
   $('#sum').innerHTML=`<b>${nome}</b>${L('Taglia','Size')} ${val('size')}<strong>${KIT[k][1]} €</strong>${care?L(`più Care, ${f} € al mese`,`plus Care, €${f} a month`)+'<br><br>':''}`;
-  $('#sumPic').src=ext?'./img/front-ext.webp':'./img/front.webp';$('#done').textContent='';
+  $('#sumPic').src=ext?'./img/ext.webp':'./img/back.webp';$('#done').textContent='';
+  $$('.modello').forEach(e=>{const m=e.dataset.kitmod;e.classList.toggle('scelto',(m==='ext')===ext);e.querySelector('canvas').setAttribute('aria-label',L(`Manichino con CoreUP ${m==='ext'?'External':'Integrated'}: gira con le frecce`,`Mannequin wearing CoreUP ${m==='ext'?'External':'Integrated'}: turn it with the arrow keys`))});
 }
+/* i due manichini: partono da dietro e si girano trascinando */
+{let acceso=false;
+const vetrina=async()=>{if(acceso)return;acceso=true;let disegna;try{disegna=await manichino()}catch(e){console.warn('CoreUP: manichini fissi',e);return}
+  $$('.modello').forEach((el,i)=>{const c=el.querySelector('canvas'),come=el.querySelector('.come'),m=el.dataset.kitmod;let giro=0,alto=6,vel=0,ult=0,giu=null,raf=0,toccato=false,t0=0,visto=false;
+    const passo=t=>{raf=0;const dt=Math.min(50,t-ult||16);ult=t;
+      /* un piccolo dondolio iniziale fa capire che si gira */
+      if(visto&&!toccato&&!calm.matches){t0||=t+i*250;const k=clamp((t-t0)/2600,0,1);giro=Math.sin(k*Math.PI*2)*24*(1-k*.4);if(k<1)chiedi()}
+      if(!giu&&Math.abs(vel)>.004){giro+=vel*dt;vel*=Math.exp(-dt/260);chiedi()}
+      if(!giu&&toccato&&Math.abs(alto-6)>.1){alto+=(6-alto)*(1-Math.exp(-dt/300));chiedi()}
+      disegna(c,m,giro,alto);c.setAttribute('aria-valuenow',Math.round((giro%360+360)%360))},
+    chiedi=()=>{raf||=requestAnimationFrame(passo)},tocca=()=>{toccato=true;come.classList.add('via')};
+    c.hidden=come.hidden=false;el.querySelector('.gira').classList.add('viva');chiedi();
+    c.addEventListener('pointerdown',e=>{if(e.button)return;tocca();giu=[e.clientX,e.clientY,e.timeStamp];vel=0;c.setPointerCapture(e.pointerId)});
+    c.addEventListener('pointermove',e=>{if(!giu)return;const dx=e.clientX-giu[0],dy=e.clientY-giu[1],k=200/c.clientWidth,dt=Math.max(1,e.timeStamp-giu[2]);giro+=dx*k;if(e.pointerType!=='touch')alto=clamp(alto+dy*.2,-12,32);vel=vel*.6+dx*k/dt*.4;giu=[e.clientX,e.clientY,e.timeStamp];chiedi()});
+    const su=e=>{if(giu&&(calm.matches||e.timeStamp-giu[2]>80))vel=0;giu=null;chiedi()};c.addEventListener('pointerup',su);c.addEventListener('pointercancel',su);
+    c.addEventListener('keydown',e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();tocca();giro+=d;chiedi()});
+    new ResizeObserver(chiedi).observe(c);
+    new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();visto=true;chiedi()}},{threshold:.35}).observe(c)})};
+new IntersectionObserver((v,o)=>{if(v.some(x=>x.isIntersecting)){o.disconnect();vetrina()}},{rootMargin:'900px'}).observe($('#kit'))}
 $('#form').addEventListener('change',shop);
 $('#form').onsubmit=e=>{e.preventDefault();$('#done').textContent=L(`Fatto: in una prenotazione vera avresti scelto ${KIT[val('kit')][0]}, taglia ${val('size')}.`,`Done: in a real reservation you would have chosen ${KIT[val('kit')][2]||KIT[val('kit')][0]}, size ${val('size')}.`)};
 
