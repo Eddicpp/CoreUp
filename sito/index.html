@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CoreUP, viaggio sulla maglia</title>
-<meta name="claude:search" content="Interactive product site for CoreUP, a shirt that gently pulls you upright when you slouch, in Italian and English. Scrolling moves a camera around a 3D seated person who hunches and straightens. Below: a posture simulator you can rotate, a close look at the External version with its clip-on structure, a comparison, kits with prices and sizes, a pretend reservation and questions. Warm white background, ink shirt, dark red buttons.">
+<meta name="claude:search" content="Interactive product site for CoreUP, a shirt that gently pulls you upright when you slouch, in Italian and English. Scrolling moves a camera around a 3D seated person who hunches and straightens. Below: a posture simulator you can rotate, a comparison of the two versions, kits with prices and sizes, a pretend reservation and questions. Warm white background, ink shirt, dark red buttons.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F3F2EE">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -19,9 +19,7 @@
   <nav id="menu" aria-label="Sezioni">
     <a href="#inizio" data-sec="film" data-en="The shirt">La maglia</a>
     <a href="#prova" data-sec="prova" data-en="Try it">Prova</a>
-    <a href="#integrated" data-sec="integrated">Integrated</a>
-    <a href="#external" data-sec="external">External</a>
-    <a href="#versioni" data-sec="versioni" data-en="Compare">Confronto</a>
+    <a href="#versioni" data-sec="versioni" data-en="Versions">Versioni</a>
     <a href="#kit" data-sec="kit" data-en="Prices">Prezzi</a>
     <a href="#domande" data-sec="domande" data-en="Questions">Domande</a>
   </nav>
@@ -35,58 +33,35 @@
 <main>
 <section id="film" aria-label="CoreUP">
   <div id="stage">
-    <img id="poster" src="./img/back.webp" alt="La maglia CoreUP vista da dietro: fasce chiare a croce, quattro linee per lato e il Pod sul fianco destro." data-en-alt="The CoreUP shirt from behind: light bands in a cross, four lines per side and the Pod on the right hip.">
-    <div id="fondo" aria-hidden="true"></div>
+    <img id="poster" src="./img/back.webp" alt="La maglia CoreUP vista da dietro." data-en-alt="The CoreUP shirt from behind.">
     <canvas id="gl" aria-hidden="true"></canvas>
     <img id="front" src="./img/front.webp" alt="" aria-hidden="true">
-    <div id="knit" aria-hidden="true"><img src="./img/knit-b.jpg" alt=""><img src="./img/knit-a.jpg" alt=""></div>
-    <div id="velo" aria-hidden="true"></div>
-    <div id="pod" aria-hidden="true"></div>
-    <div id="card" role="status"></div>
 
     <article class="cap" data-ch="inizio">
       <h1 data-en="It straightens you only when you need it">Ti raddrizza solo quando serve</h1>
       <p data-en="CoreUP is a shirt that notices when you stay hunched, gently pulls you up, then goes soft again.">CoreUP è una maglia che si accorge quando resti ingobbito, ti tira su con delicatezza e poi torna morbida.</p>
       <p id="live" aria-hidden="true"><i></i><span></span></p>
-      <div id="scelta" role="group" aria-labelledby="come"><h2 id="come" data-en="See how it works on">Guarda come funziona su</h2>
-        <button type="button" data-mod="int" data-via="gobba"><img src="./img/back-s.webp" alt=""><span><b>Integrated</b><em data-en="Everything is inside the shirt">È tutto dentro la maglia</em></span></button>
-        <button type="button" data-mod="ext" data-via="gobba"><img src="./img/ext-s.webp" alt=""><span><b>External</b><em data-en="The structure clips on top">La struttura si aggancia sopra</em></span></button></div>
     </article>
     <article class="cap" data-ch="gobba">
       <h2 data-en="You hunch. It waits.">Ti ingobbisci. Lei aspetta.</h2>
-      <p data-en="Short movements do not count. It acts only after 60 seconds in a row.">I movimenti brevi non contano. Interviene solo dopo 60 secondi di fila.</p>
-      <p class="big"><b id="secs">0</b> <span data-en="seconds hunched">secondi ingobbito</span></p>
+      <p data-en="Short movements do not count. It acts only when you stay hunched for a while.">I movimenti brevi non contano. Interviene solo se resti ingobbito a lungo.</p>
     </article>
-    <article class="cap" data-ch="sensori">
-      <h2 data-en="The knit itself feels the curve" data-x="Due sensori leggono la curva" data-x-en="Two sensors read the curve">È la maglia stessa a sentire la curva</h2>
-      <p data-x="Uno è alla base del collo, l’altro è dentro il Pod. Se i loro angoli si allontanano, la schiena è curva. Se ti pieghi in avanti con la schiena dritta, non conta." data-x-en="One is at the base of the neck, the other is inside the Pod. When their angles drift apart, your back is curved. Leaning forward with a straight back does not count." data-en="This is the cross on your back, up close. It is knitted with conductive yarn: when you bend, the loops open and the signal changes.">Questa è la croce sulla schiena, vista da vicino. È lavorata con un filato conduttivo: se ti curvi le maglie si aprono e il segnale cambia.</p>
-      <p class="tag"><span id="loops"></span></p>
-    </article>
-    <article class="cap" data-ch="molle">
-      <h2 data-en="The springs shorten and pull you up">Le molle si accorciano e ti tirano su</h2>
-      <p data-x="Sono le stesse 32 di Integrated, in una struttura agganciata sopra la maglia. La corrente le scalda una coppia di linee alla volta." data-x-en="They are the same 32 as Integrated, in a structure clipped on top of the shirt. Current warms them, one pair of lines at a time." data-en="There are 32, in thin Nitinol. Current warms them, one pair of lines at a time.">Sono 32, sottili, in Nitinol. La corrente le scalda una coppia di linee alla volta.</p>
-      <ol id="lines">
-        <li data-en="Neck and shoulders">Collo e spalle</li><li data-en="Side of the shoulders">Lato delle spalle</li><li data-en="Along the spine">Lungo la colonna</li><li data-en="Lower back">Zona lombare</li>
-      </ol>
+    <article class="cap" data-ch="invito">
+      <h2 data-en="It gently nudges you back up">Ti invita a tornare su</h2>
+      <p data-en="You feel a light, silent pull on your back. No sounds and no messages on your phone: you can keep working.">Senti un tiro leggero e silenzioso sulla schiena. Niente suoni e niente messaggi sul telefono: puoi continuare a lavorare.</p>
     </article>
     <article class="cap" data-ch="rilascio">
       <h2 data-en="You are upright, so it lets go">Sei dritto, quindi ti lascia andare</h2>
       <ol id="rel">
-        <li data-x="I due sensori tornano verdi" data-x-en="The two sensors turn green" data-en="The cross turns green">La croce torna verde</li><li data-en="The current stops, the springs cool">La corrente si spegne, le molle si raffreddano</li><li data-en="The elastic bands stretch them back: soft shirt">Gli elastici le riallungano: maglia morbida</li>
+        <li data-en="Your back is upright">La schiena è dritta</li><li data-en="The pull stops">Il tiro si ferma</li><li data-en="The shirt goes soft again">La maglia torna morbida</li>
       </ol>
       <p class="fine"><i></i><span data-en="The amber outline is how you were sitting before.">La sagoma ambra è come stavi seduto prima.</span></p>
     </article>
-    <article class="cap" data-ch="pod">
-      <h2 data-en="The Pod does the thinking">Il Pod decide tutto da solo</h2>
-      <p data-en="It clips onto your hip, works without a phone and comes off before washing.">Si aggancia sul fianco, funziona senza telefono e si toglie prima del lavaggio.</p>
-      <p id="hint"></p>
-    </article>
     <article class="cap" data-ch="davanti">
-      <h2 data-x="Stacchi la struttura e lavi solo la maglia" data-x-en="Unclip the structure and wash only the shirt" data-en="From the front, it is a shirt">Davanti è una maglia</h2>
-      <p data-x="La struttura si toglie in un pezzo e si pulisce con un panno. La maglia base va in lavatrice a 30 °C." data-x-en="The structure comes off in one piece and you wipe it with a cloth. The base shirt goes in the washing machine at 30 °C." data-en="No springs and no copper on the front. You wear it under a shirt or a sweater.">Davanti niente molle e niente rame. Si porta sotto una camicia o un maglione.</p>
-      <p class="acts"><a class="btn" href="#prova" data-en="Try the posture">Prova la postura</a><a class="lnk" id="dett" href="#integrated" data-en="See the details">Guarda i dettagli</a></p>
+      <h2 data-en="From the front, it is a shirt">Davanti è una maglia</h2>
+      <p data-en="You wear it under a shirt or a sweater, and nobody notices.">Si porta sotto una camicia o un maglione, e nessuno se ne accorge.</p>
+      <p class="acts"><a class="btn" href="#prova" data-en="Try the posture">Prova la postura</a><a class="lnk" href="#versioni" data-en="See the two versions">Guarda le due versioni</a></p>
     </article>
-    <div id="modello" role="group"><button type="button" data-mod="int">Integrated</button><button type="button" data-mod="ext">External</button></div>
     <div id="dock"><button type="button" data-go="prev" aria-label="Indietro / Back">‹</button><span id="where"></span><button type="button" data-go="next" aria-label="Avanti / Next">›</button></div>
   </div>
   <nav id="rail" aria-label="Tappe"><ol class="stops"></ol></nav>
@@ -97,9 +72,6 @@
     <div class="simpic"><canvas id="gl2" role="img" aria-label="Una persona seduta che segue la postura scelta"></canvas><img class="fall" src="./img/back.webp" alt=""><p class="drag" data-en="Drag to turn">Trascina per girare</p></div>
     <div class="simctl">
       <h2 data-en="Hunch over and see what happens">Ingobbisciti e guarda cosa succede</h2>
-      <fieldset class="seg two"><legend data-en="Version">Versione</legend>
-        <label><input type="radio" name="ver" id="v-int" value="int" checked><span>Integrated</span></label><label><input type="radio" name="ver" id="v-ext" value="ext"><span>External</span></label>
-      </fieldset>
       <label for="posture"><span data-en="Upright">Dritto</span><span data-en="Hunched">Ingobbito</span></label>
       <input type="range" id="posture" min="0" max="100" value="0" aria-label="Postura / Posture">
       <div class="acts"><button type="button" class="btn" id="hunch" data-en="Hunch over">Ingobbisciti</button><button type="button" class="btn line" id="stand" data-en="Sit upright">Raddrizzati</button></div>
@@ -112,47 +84,17 @@
   </div>
 </section>
 
-<section id="integrated" class="band">
-  <div class="ext">
-    <div class="extpic">
-      <div class="foto"><img src="./img/int-hd.webp" loading="lazy" alt="Versione Integrated vista da dietro: croce, molle, elastici rossi e Pod fanno parte della maglia." data-en-alt="Integrated version from behind: cross, springs, red elastics and Pod are part of the shirt."><span class="spots"></span></div>
-      <div class="stacco" aria-hidden="true"><img src="./img/pod6.webp" alt=""><span><img src="./img/pod5.webp" alt=""><img src="./img/pod0.webp" alt=""></span></div>
-    </div>
-    <div>
-      <h2 data-en="Integrated: everything is inside the shirt">Integrated: tutto sta dentro la maglia</h2>
-      <p class="lead" data-en="It is a single layer with nothing to put together. Springs, sensors and wires are already in the shirt, and you only take off the Pod.">È un solo strato, senza niente da montare. Molle, sensori e fili sono già nella maglia, e togli solo il Pod.</p>
-      <div class="points"></div>
-      <a class="btn" href="#kit" data-kit="start" data-en="Choose Integrated, from €349">Scegli Integrated, da 349 €</a>
-    </div>
-  </div>
-</section>
-<section id="external" class="band">
-  <div class="ext">
-    <div class="extpic">
-      <div class="foto"><img src="./img/ext-hd.webp" loading="lazy" alt="Versione External vista da dietro: la struttura con molle, agganci colorati e Pod sta sopra la maglia." data-en-alt="External version from behind: the structure with springs, coloured anchors and Pod sits on top of the shirt."><span class="spots"></span></div>
-      <canvas id="gl3" aria-hidden="true"></canvas>
-    </div>
-    <div>
-      <h2 data-en="External: everything sits on top of the shirt">External: tutto sta sopra la maglia</h2>
-      <p class="lead" data-en="Underneath there is an ordinary technical shirt. Springs, sensors and Pod are on a light structure that you clip on and take off.">Sotto c’è una normale maglia tecnica. Molle, sensori e Pod stanno su una struttura leggera che agganci e togli.</p>
-      <div class="points"></div>
-      <a class="btn" href="#kit" data-kit="extstart" data-en="Choose External, from €439">Scegli External, da 439 €</a>
-    </div>
-  </div>
-</section>
-
 <section id="versioni" class="band">
   <h2 data-en="Integrated or External?">Integrated o External?</h2>
   <div class="seg lato"><label><input type="radio" name="lato" id="l-r" value="r" checked><span data-en="Back">Dietro</span></label><label><input type="radio" name="lato" id="l-f" value="f"><span data-en="Front">Davanti</span></label></div>
   <div class="vers">
-    <figure><img src="./img/back.webp" data-f="./img/front.webp" loading="lazy" alt="Maglia Integrated" data-en-alt="Integrated shirt"><figcaption>Integrated</figcaption></figure>
-    <figure><img src="./img/ext.webp" data-f="./img/front-ext.webp" loading="lazy" alt="Maglia External" data-en-alt="External shirt"><figcaption>External</figcaption></figure>
+    <figure><img src="./img/back.webp" loading="lazy" alt="La maglia CoreUP" data-en-alt="The CoreUP shirt"></figure>
     <table>
       <thead><tr><td></td><th scope="col">Integrated</th><th scope="col">External</th></tr></thead>
       <tbody>
         <tr><th scope="row" data-en="Best for">Ideale per</th><td data-en="Discretion: a single layer">Discrezione: un solo strato</td><td data-en="Lower yearly cost, company rental">Costo annuo più basso, noleggio in azienda</td></tr>
-        <tr><th scope="row" data-en="Posture sensors">Sensori di postura</th><td data-en="Knitted into the shirt">Lavorati nella maglia</td><td data-en="Two motion sensors: neck and Pod">Due sensori di movimento: collo e Pod</td></tr>
-        <tr><th scope="row" data-en="Before washing">Prima del lavaggio</th><td data-en="Take off the Pod and close the dock">Togli il Pod e chiudi l’aggancio</td><td data-en="Take off the structure and the Pod">Togli struttura e Pod</td></tr>
+        <tr><th scope="row" data-en="How it is made">Com’è fatta</th><td data-en="Everything is in the shirt">È tutto nella maglia</td><td data-en="The technical part is worn over a base shirt">La parte tecnica si veste sopra una maglia base</td></tr>
+        <tr><th scope="row" data-en="Before washing">Prima del lavaggio</th><td data-en="Take off the Pod">Togli il Pod</td><td data-en="Take off the technical part and the Pod">Togli la parte tecnica e il Pod</td></tr>
         <tr><th scope="row" data-en="Price">Prezzo</th><td data-en="From €349">Da 349 €</td><td data-en="From €439">Da 439 €</td></tr>
         <tr class="pick"><td></td><td><a class="btn" href="#kit" data-kit="start" data-en="Choose">Scegli</a></td><td><a class="btn" href="#kit" data-kit="extstart" data-en="Choose">Scegli</a></td></tr>
       </tbody>
@@ -165,16 +107,16 @@
   <form id="form">
     <fieldset class="kits"><legend data-en="Kit">Kit</legend>
       <div class="modello" data-kitmod="int">
-        <h3>Integrated</h3><p data-en="Springs and sensors are inside the shirt.">Molle e sensori sono dentro la maglia.</p>
+        <h3>Integrated</h3><p data-en="One layer, with nothing to put together.">Un solo strato, senza niente da montare.</p>
         <div class="gira"><img src="./img/back.webp" alt="CoreUP Integrated visto da dietro" data-en-alt="CoreUP Integrated seen from behind"><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" hidden></canvas><span class="come" data-en="Drag to turn" hidden>Trascina per girare</span></div>
         <label><input type="radio" name="kit" id="k-start" value="start"><span><b>Integrated Start</b><em data-en="Pod and 1 shirt">Pod e 1 maglia</em><strong>349 €</strong></span></label>
         <label><input type="radio" name="kit" id="k-duo" value="duo" checked><span><b>Integrated Duo</b><em data-en="Pod and 2 shirts, one to wear while the other dries">Pod e 2 maglie, una addosso mentre l’altra asciuga</em><strong>499 €</strong></span></label>
       </div>
       <div class="modello" data-kitmod="ext">
-        <h3>External</h3><p data-en="The structure is worn over a base shirt and comes off for washing.">La struttura si veste sopra una maglia base e si toglie per il lavaggio.</p>
-        <div class="gira"><img src="./img/ext.webp" alt="CoreUP External visto da dietro" data-en-alt="CoreUP External seen from behind"><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" hidden></canvas><span class="come" data-en="Drag to turn" hidden>Trascina per girare</span></div>
-        <label><input type="radio" name="kit" id="k-extstart" value="extstart"><span><b>External Start</b><em data-en="Pod, structure and 1 base shirt. A spare shirt costs €59">Pod, struttura e 1 maglia base. Una maglia di scorta costa 59 €</em><strong>439 €</strong></span></label>
-        <label><input type="radio" name="kit" id="k-external" value="external"><span><b data-en="External complete">External completo</b><em data-en="Pod, structure and 3 base shirts to rotate between washes">Pod, struttura e 3 maglie base da alternare tra un lavaggio e l’altro</em><strong>549 €</strong></span></label>
+        <h3>External</h3><p data-en="The technical part is worn over a base shirt and comes off for washing.">La parte tecnica si veste sopra una maglia base e si toglie per il lavaggio.</p>
+        <div class="gira"><img src="./img/back.webp" alt="La maglia base di External vista da dietro" data-en-alt="The External base shirt seen from behind"><canvas tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" hidden></canvas><span class="come" data-en="Drag to turn" hidden>Trascina per girare</span></div>
+        <label><input type="radio" name="kit" id="k-extstart" value="extstart"><span><b>External Start</b><em data-en="Pod, technical part and 1 base shirt. A spare shirt costs €59">Pod, parte tecnica e 1 maglia base. Una maglia di scorta costa 59 €</em><strong>439 €</strong></span></label>
+        <label><input type="radio" name="kit" id="k-external" value="external"><span><b data-en="External complete">External completo</b><em data-en="Pod, technical part and 3 base shirts to rotate between washes">Pod, parte tecnica e 3 maglie base da alternare tra un lavaggio e l’altro</em><strong>549 €</strong></span></label>
       </div>
     </fieldset>
     <div>
@@ -195,8 +137,7 @@
   <h2 data-en="Questions">Domande</h2>
   <div class="faq">
     <details open><summary data-en="Does it cure back pain?">Cura il mal di schiena?</summary><p data-en="No. CoreUP is a wellness product: it reminds you when you stay hunched and helps you change position. It does not treat or prevent illness and does not replace a physiotherapist.">No. CoreUP è un prodotto per il benessere: ti avvisa quando resti ingobbito e ti aiuta a cambiare posizione. Non cura e non previene malattie e non sostituisce il fisioterapista.</p></details>
-    <details><summary data-en="Does it get hot on the skin?">Scalda la pelle?</summary><p data-en="The springs heat up inside insulated channels. The design switches a line off if the skin side reaches 40 °C, and an independent circuit cuts in at 42 °C. These limits still have to be proved on the prototype.">Le molle si scaldano dentro canali isolati. Il progetto spegne la linea se il lato pelle arriva a 40 °C, e un circuito indipendente interviene a 42 °C. Questi limiti vanno ancora verificati sul prototipo.</p></details>
-    <details><summary data-en="How do I wash it?">Come si lava?</summary><p data-en="Take off the Pod, close the dock with its lid, and wash the shirt inside out in the mesh bag at 30 °C, gentle cycle. No bleach, iron or dryer. With External you unclip the structure and wash only the base shirt.">Togli il Pod, chiudi l’aggancio con il coperchio e lava la maglia al rovescio nel sacchetto a rete, a 30 °C con ciclo delicato. Niente candeggina, ferro o asciugatrice. Con External sganci la struttura e lavi solo la maglia base.</p></details>
+    <details><summary data-en="How do I wash it?">Come si lava?</summary><p data-en="Take off the Pod and wash the shirt inside out in the mesh bag at 30 °C, gentle cycle. No bleach, iron or dryer. With External you take off the technical part and wash only the base shirt.">Togli il Pod e lava la maglia al rovescio nel sacchetto a rete, a 30 °C con ciclo delicato. Niente candeggina, ferro o asciugatrice. Con External togli la parte tecnica e lavi solo la maglia base.</p></details>
     <details><summary data-en="How long does a shirt last?">Quanto dura una maglia?</summary><p data-en="The target is 100 washes, with a minimum of 50. Both figures still have to be tested.">L’obiettivo è 100 lavaggi, con un minimo di 50. Entrambi i valori sono ancora da testare.</p></details>
     <details><summary data-en="Do I need the app?">Serve l’app?</summary><p data-en="Not to be pulled upright: the Pod decides on its own. The app shows your posture and progress and lets you choose between three strengths. It cannot change the safety limits.">Non per farti raddrizzare: il Pod decide da solo. L’app mostra postura e progressi e ti fa scegliere tra tre intensità. Non può cambiare i limiti di sicurezza.</p></details>
     <details><summary data-en="What if I want a break?">E se voglio una pausa?</summary><p data-en="Take off the Pod. Without it the shirt is just a shirt.">Togli il Pod. Senza, la maglia è solo una maglia.</p></details>
@@ -205,7 +146,7 @@
 </main>
 <footer>
   <p><b>CoreUP</b> <span data-en="A project by the Race UP Team, University of Padova.">Un progetto del Race UP Team, Università di Padova.</span></p>
-  <p data-en="In development. Technical values are design targets to be verified on the prototype.">In sviluppo. I valori tecnici sono obiettivi di progetto da verificare sul prototipo.</p>
+  <p data-en="In development. The images are renders and may change.">In sviluppo. Le immagini sono render e possono cambiare.</p>
   <p class="acts"><button type="button" class="lnk" id="rivedi" data-en="Watch the intro again">Rivedi la intro</button><a class="lnk" href="#inizio" data-en="Back to the shirt">Torna alla maglia</a></p>
 </footer>
 <script src="./persona.js"></script>
